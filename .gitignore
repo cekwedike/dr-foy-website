@@ -21,3 +21,6 @@ build
 
 # typescript
 *.tsbuildinfo
+
+# Brainstorm mockups
+.superpowers/

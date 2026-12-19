@@ -11,9 +11,24 @@ const LIMITS = { name: 100, email: 254, inquiryType: 60, message: 5000 } as cons
 
 const fail = (status: number) => NextResponse.json({ success: false, error: GENERIC_ERROR }, { status });
 
+const IP_PATTERN = /^(?:\d{1,3}(?:\.\d{1,3}){3}|[0-9a-f:]{2,39})$/i;
+
+/**
+ * The visitor's address, taken only from headers the host sets itself.
+ * The leftmost x-forwarded-for entry is never used: a visitor can write it.
+ */
 function visitorAddress(request: Request) {
-  const forwarded = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
-  return forwarded || request.headers.get("x-real-ip") || "";
+  const candidates = [
+    request.headers.get("x-vercel-forwarded-for")?.split(",")[0],
+    request.headers.get("x-real-ip"),
+    // The rightmost entry is the one added by the host's own proxy.
+    request.headers.get("x-forwarded-for")?.split(",").pop()
+  ];
+  for (const value of candidates) {
+    const ip = value?.trim();
+    if (ip && IP_PATTERN.test(ip)) return ip;
+  }
+  return "";
 }
 
 export async function POST(request: Request) {
