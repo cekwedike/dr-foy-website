@@ -9,7 +9,7 @@ Branded emails for [Brevo](https://www.brevo.com/), using **https://drmacfoy.com
 1. Build the master template once using **[`drag-and-drop/README.md`](drag-and-drop/README.md)**
 2. Paste the header and footer HTML blocks (fixed brand)
 3. Add text, images, and buttons in the middle via Brevo’s visual editor
-4. **Duplicate** the shell for each send — edit only the middle section
+4. **Duplicate** the shell for each send, edit only the middle section
 
 ```
 emails/drag-and-drop/
@@ -40,13 +40,13 @@ Reference: [Brevo HTML custom code editor](https://help.brevo.com/hc/en-us/artic
 
 | File | Suggested Brevo name | Type | Use when |
 |------|---------------------|------|----------|
-| `01-contact-reply.html` | DrFoy — Contact Reply | Transactional | Replying to contact inquiries |
-| `02-speaking-confirmation.html` | DrFoy — Speaking Confirmation | Transactional | Confirming speaking bookings |
-| `03-newsletter.html` | DrFoy — Newsletter | Marketing | Periodic updates |
-| `04-event-announcement.html` | DrFoy — Event Announcement | Marketing | Energize Fest, NEXT, events |
-| `05-welcome.html` | DrFoy — Welcome | Marketing | New subscriber welcome |
-| `06-press-outreach.html` | DrFoy — Press Outreach | Transactional | Media pitches |
-| `07-partnership-follow-up.html` | DrFoy — Partnership Follow-up | Transactional | Advisory follow-ups |
+| `01-contact-reply.html` | DrFoy: Contact Reply | Transactional | Replying to contact inquiries |
+| `02-speaking-confirmation.html` | DrFoy: Speaking Confirmation | Transactional | Confirming speaking bookings |
+| `03-newsletter.html` | DrFoy: Newsletter | Marketing | Periodic updates |
+| `04-event-announcement.html` | DrFoy: Event Announcement | Marketing | Energize Fest, NEXT, events |
+| `05-welcome.html` | DrFoy: Welcome | Marketing | New subscriber welcome |
+| `06-press-outreach.html` | DrFoy: Press Outreach | Transactional | Media pitches |
+| `07-partnership-follow-up.html` | DrFoy: Partnership Follow-up | Transactional | Advisory follow-ups |
 
 Search for `<!-- EDIT:` in HTML files for fields to customize.
 
@@ -80,14 +80,14 @@ Site URL: **https://drmacfoy.com**
 
 - [ ] Gmail (web + mobile)
 - [ ] Outlook
-- [ ] Dark background `#0E1318` renders correctly
+- [ ] Dark background `#000000` renders correctly
 - [ ] `{{ contact.FIRSTNAME }}` works in a test send
 - [ ] Marketing footer shows unsubscribe
 - [ ] Links go to https://drmacfoy.com and social URLs
 
 ## Brand reference
 
-[`brand-tokens.md`](brand-tokens.md) · [`partials/layout-notes.md`](partials/layout-notes.md)
+[`brand-tokens.md`](brand-tokens.md) and [`partials/layout-notes.md`](partials/layout-notes.md)
 
 ## File structure
 

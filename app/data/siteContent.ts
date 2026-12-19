@@ -1,8 +1,7 @@
 export const homeContent = {
-  eyebrow: "PHYSICIAN · CREATIVE STRATEGIST · CULTURE BUILDER",
   title: "Dr. Tochukwu Macfoy",
   subtitle:
-    "Medicine trained him. Culture called him. Now he builds infrastructure for African faith-rooted creativity.",
+    "Medicine trained him. Culture called him.",
   cta: {
     label: "Book Dr. Foy",
     href: "/contact"
@@ -113,10 +112,9 @@ export const workItems = [
 ] as const;
 
 export const homeMovementClosing = {
-  eyebrow: "The movement",
   title: ["Still early.", "Just beginning."],
   body:
-    "The Afrogospel movement is still early. The infrastructure is just beginning — built for faith-rooted creatives who want more than a moment.",
+    "The Afrogospel movement is still early. The infrastructure is just beginning, built for faith-rooted creatives who want more than a moment.",
   ctas: [
     { label: "See Energize Fest", href: "/work/energize-fest" },
     { label: "Book Dr. Foy", href: "/contact" }
@@ -149,4 +147,129 @@ export const verifiedSources = [
     outlet: "TurnTable Charts",
     href: "https://www.turntablecharts.com/magazine/Industry_Digest_July_August_2024/119"
   }
+] as const;
+
+/** The five ventures, in the order the site presents them. */
+export const ventures = [
+  {
+    slug: "energize-music",
+    title: "Energize Music",
+    subtitle: "The record label built to be the label of the future.",
+    image: "/images/foy-the-energetic.jpg",
+    position: "50% 18%",
+    logo: { src: "/images/logos/energize-music.png", width: 612, height: 187 }
+  },
+  {
+    slug: "energize-fest",
+    title: "Energize Fest",
+    subtitle: "Lagos's biggest faith-centred December gathering.",
+    image: "/images/energize-foy.jpg",
+    position: "50% 20%",
+    logo: { src: "/images/logos/energize-fest.png", width: 676, height: 381 }
+  },
+  {
+    slug: "next",
+    title: "NEXT",
+    subtitle: "Africa's first pan-African Afrogospel talent competition.",
+    image: "/images/foy-1.jpg",
+    position: "50% 30%",
+    logo: { src: "/images/NEXT%20Logo_White.png", width: 1048, height: 210 }
+  },
+  {
+    slug: "same-energy",
+    title: "Same Energy Global",
+    subtitle: "An agency built to help people and organisations scale.",
+    image: "/images/dr-foy.jpg",
+    position: "50% 22%",
+    logo: null
+  },
+  {
+    slug: "speaking",
+    title: "Speaking & Advisory",
+    subtitle: "How African creativity scales when structure meets vision.",
+    image: "/images/foy-3.jpg",
+    position: "50% 25%",
+    logo: null
+  }
+] as const;
+
+export type Venture = (typeof ventures)[number];
+
+/** Short facts for the home page, each traceable to the narrative above. */
+export const inBrief = [
+  { term: "Trained in", detail: "Medicine, at Igbinedion University, Okada" },
+  { term: "Distribution", detail: "Worldwide, through The Orchard, a Sony Music company" },
+  { term: "Largest gathering", detail: "More than 3,000 people at Energize Fest, Lagos" }
+] as const;
+
+/** Career path for the About page: a real sequence, drawn as a timeline. */
+export const careerPath = [
+  {
+    stage: "Medicine",
+    detail: "Trained at Igbinedion University, Okada. Practised at the Military Hospital, Yaba."
+  },
+  {
+    stage: "Television",
+    detail: "Hosted and produced shows at Cool TV, now Wazobia TV."
+  },
+  {
+    stage: "Viacom Nigeria",
+    detail: "Led communications, partnerships and special projects. Brought Comedy Central to West Africa."
+  },
+  {
+    stage: "Dentsu Nigeria",
+    detail: "Led content strategy. Produced 60+ episodes for Budweiser and a show on Netflix."
+  },
+  {
+    stage: "Energize Central",
+    detail: "Founded the ecosystem. Signed the alliance with The Orchard in 2024."
+  }
+] as const;
+
+export const pressMentions = [
+  {
+    outlet: "BusinessDay",
+    headline: "Nigeria stands at the frontier of global cultural influence",
+    excerpt:
+      "A deep conversation on why Nigeria's creative economy still lacks the infrastructure to match its global ambition, and what Energize Central is doing to fix that.",
+    href: "https://businessday.ng/interview/article/nigeria-stands-at-the-forefront-of-frontier-of-global-cultural-influence-macfoy/"
+  },
+  {
+    outlet: "The Guardian Nigeria",
+    headline: "Energize Music enters strategic partnership with Orchard",
+    excerpt:
+      "The story of Energize Music's 2024 partnership with The Orchard, Sony Music's distribution arm, and what it means for gospel and family music reaching a global audience.",
+    href: "https://guardian.ng/life/music/energize-music-partnership-orchard/"
+  },
+  {
+    outlet: "The Sun Nigeria",
+    headline: "Energize Central becomes face of family entertainment",
+    excerpt:
+      "How Energize Fest pulled over 3,000 people and became Lagos's biggest faith-centered December event, headlined by artists like Greatman Takit, Tope Alabi, and Prince Emmanuel.",
+    href: "https://thesun.ng/energize-central-becomes-face-of-family-entertainment/"
+  },
+  {
+    outlet: "TurnTable Charts",
+    headline: "Industry digest on Energize Music × Orchard",
+    excerpt:
+      "An industry breakdown of the Energize Music and Orchard deal, including direct quotes from the label's Head of Music on the quality standard every artist is held to.",
+    href: "https://www.turntablecharts.com/magazine/Industry_Digest_July_August_2024/119"
+  }
+] as const;
+
+export const advisoryRoles = [
+  { org: "Energize Central", role: "Founder" },
+  { org: "Elevate Africa", role: "Chief Storyteller" },
+  { org: "Woodhall Capital", role: "Strategic Advisor" },
+  { org: "Liberty Creative Circles", role: "African Creative Hub Lead" }
+] as const;
+
+export const socialLinks = [
+  { label: "Instagram", handle: "@drfoy", href: "https://instagram.com/drfoy" },
+  {
+    label: "LinkedIn",
+    handle: "Tochukwu Macfoy",
+    href: "https://www.linkedin.com/in/tochukwu-macfoy-05947b103/"
+  },
+  { label: "YouTube", handle: "@drfoy", href: "https://www.youtube.com/@drfoy?sub_confirmation=1" }
 ] as const;

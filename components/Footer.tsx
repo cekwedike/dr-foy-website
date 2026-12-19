@@ -1,129 +1,80 @@
-"use client";
-
 import Link from "next/link";
-import { type ReactNode } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { FiInstagram, FiLinkedin, FiYoutube } from "react-icons/fi";
+import { socialLinks, ventures } from "@/app/data/siteContent";
 import BrandWordmark from "@/components/BrandWordmark";
-import { fadeUpVariant, staggerContainer } from "@/components/motion/tokens";
 
-const siteLinks = [
+const icons = { Instagram: FiInstagram, LinkedIn: FiLinkedin, YouTube: FiYoutube } as const;
+
+const pages = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/press", label: "Press" },
-  { href: "/contact", label: "Contact" }
-];
+  { href: "/contact", label: "Book Dr. Foy" }
+] as const;
 
-const workLinks = [
-  { href: "/work/energize-music", label: "Energize Music" },
-  { href: "/work/energize-fest", label: "Energize Fest" },
-  { href: "/work/next", label: "NEXT" },
-  { href: "/work/same-energy", label: "Same Energy" },
-  { href: "/work/speaking", label: "Speaking" }
-];
-
-const socials = [
-  { href: "https://instagram.com/drfoy", label: "Instagram", icon: FiInstagram },
-  { href: "https://linkedin.com/in/tochukwu-macfoy-05947b103/", label: "LinkedIn", icon: FiLinkedin },
-  { href: "https://www.youtube.com/@drfoy?sub_confirmation=1", label: "YouTube", icon: FiYoutube }
-];
-
-function FooterLinkColumn({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div>
-      <p className="font-display text-[9px] uppercase tracking-[0.24em] text-teal/85 sm:text-[10px] sm:tracking-[0.28em]">
-        {title}
-      </p>
-      <div className="mt-2 flex flex-col gap-1.5 sm:gap-2">{children}</div>
-    </div>
-  );
-}
-
-function FooterLink({ href, label }: { href: string; label: string }) {
-  return (
-    <Link
-      href={href}
-      className="font-body text-[0.82rem] text-ink/78 transition-colors hover:text-teal sm:text-sm"
-    >
-      {label}
-    </Link>
-  );
-}
-
+/** The closing credits, kept short: his signature, the site, and where to follow him. */
 export default function Footer() {
-  const prefersReducedMotion = useReducedMotion();
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-teal/15 bg-[var(--color-bg-deep)]">
-      <div className="page-container py-7 sm:py-8 md:py-9">
-        <motion.div
-          initial={prefersReducedMotion ? "visible" : "hidden"}
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          variants={staggerContainer}
-          className="flex flex-col gap-6 sm:gap-7 md:flex-row md:items-start md:justify-between md:gap-10"
-        >
-          <motion.div variants={fadeUpVariant} className="min-w-0 shrink-0">
-            <Link href="/" aria-label="Dr Tochukwu MacFoy home">
-              <BrandWordmark className="text-[clamp(1.1rem,3.8vw,1.55rem)] text-coral" />
-            </Link>
-            <p className="mt-1.5 font-display text-[9px] uppercase tracking-[0.22em] text-teal/80 sm:text-[10px] sm:tracking-[0.26em]">
-              Physician · Strategist · Culture Builder
-            </p>
-          </motion.div>
+    <footer className="border-t border-white/15 bg-black pt-16 md:pt-20">
+      <div className="gutter grid gap-12 md:grid-cols-12 md:gap-8">
+        <div className="md:col-span-5">
+          <Link href="/" aria-label="Dr Tochukwu MacFoy, home" className="inline-block">
+            <BrandWordmark className="block whitespace-nowrap text-[clamp(2.25rem,3.6vw,3.5rem)]" />
+          </Link>
+        </div>
 
-          <div className="grid min-w-0 flex-1 grid-cols-2 gap-x-5 gap-y-5 sm:grid-cols-3 sm:gap-x-8 md:max-w-2xl md:justify-self-end lg:max-w-3xl lg:gap-x-10">
-            <motion.div variants={fadeUpVariant}>
-              <FooterLinkColumn title="Site">
-                {siteLinks.map((item) => (
-                  <FooterLink key={item.href} href={item.href} label={item.label} />
-                ))}
-              </FooterLinkColumn>
-            </motion.div>
-
-            <motion.div variants={fadeUpVariant}>
-              <FooterLinkColumn title="Energize">
-                {workLinks.map((item) => (
-                  <FooterLink key={item.href} href={item.href} label={item.label} />
-                ))}
-              </FooterLinkColumn>
-            </motion.div>
-
-            <motion.div variants={fadeUpVariant} className="col-span-2 sm:col-span-1">
-              <FooterLinkColumn title="Connect">
-                <div className="flex items-center gap-3 sm:gap-3.5">
-                  {socials.map((social) => {
-                    const Icon = social.icon;
-                    return (
-                      <a
-                        key={social.label}
-                        href={social.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={social.label}
-                        className="text-ink/65 transition-colors hover:text-teal"
-                      >
-                        <Icon size={17} aria-hidden />
-                      </a>
-                    );
-                  })}
-                </div>
-              </FooterLinkColumn>
-            </motion.div>
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
+          <div>
+            <p className="text-[0.9375rem] font-semibold text-white/50">Pages</p>
+            <ul className="mt-3 space-y-1.5 text-[0.9375rem]">
+              {pages.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="transition-colors hover:text-white/60">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-        </motion.div>
-
-        <motion.div
-          variants={fadeUpVariant}
-          className="mt-5 flex flex-col gap-1.5 border-t border-teal/10 pt-4 text-xs text-muted sm:mt-6 sm:flex-row sm:items-center sm:justify-between sm:pt-4"
-        >
-          <p className="font-body">© {year} Dr. Tochukwu Macfoy</p>
-          <p className="font-display text-[9px] uppercase tracking-[0.2em] text-ink/35 sm:text-[10px]">
-            Faith-rooted culture · Built to last
-          </p>
-        </motion.div>
+          <div>
+            <p className="text-[0.9375rem] font-semibold text-white/50">Ventures</p>
+            <ul className="mt-3 space-y-1.5 text-[0.9375rem]">
+              {ventures.map((venture) => (
+                <li key={venture.slug}>
+                  <Link href={`/work/${venture.slug}`} className="transition-colors hover:text-white/60">
+                    {venture.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="text-[0.9375rem] font-semibold text-white/50">Follow</p>
+            <ul className="mt-3 space-y-1.5 text-[0.9375rem]">
+              {socialLinks.map((social) => {
+                const Icon = icons[social.label];
+                return (
+                  <li key={social.label}>
+                    <a
+                      href={social.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2.5 transition-colors hover:text-white/60"
+                    >
+                      <Icon aria-hidden className="h-4 w-4" />
+                      {social.label}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </nav>
       </div>
+
+      <p className="gutter mt-14 border-t border-white/15 py-5 text-[0.8125rem] text-white/50">© {year} Dr. Tochukwu Macfoy</p>
     </footer>
   );
 }

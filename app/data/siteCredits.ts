@@ -1,5 +1,5 @@
 /**
- * Backend build signature — not rendered in the UI.
+ * Backend build signature, not rendered in the UI.
  * Referenced from layout metadata and bundled CSS only.
  */
 export const siteBuildCredit = {

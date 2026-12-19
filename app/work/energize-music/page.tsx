@@ -3,11 +3,14 @@ import WorkPageLayout from "@/components/WorkPageLayout";
 export default function EnergizeMusicPage() {
   return (
     <WorkPageLayout
+      slug="energize-music"
       heroImage="/images/foy-the-energetic.jpg"
+      heroImagePosition="50% 18%"
+      heroImageAlt="Dr. Foy seated in a dark suit, arms resting on a chair"
       title="Energize Music"
       subtitle="The record label Dr. Foy built to be, in his own words, the label of the future."
       body={
-        <div className="space-y-5">
+        <div className="space-y-6">
           <p>
             Energize Music is the record label arm of the Energize Central ecosystem. It produces
             faith-rooted music with serious commercial ambition. The label has managed artists like

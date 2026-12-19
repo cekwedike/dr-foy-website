@@ -3,12 +3,15 @@ import WorkPageLayout from "@/components/WorkPageLayout";
 export default function EnergizeFestPage() {
   return (
     <WorkPageLayout
-      heroImage="/images/foy-1.jpg"
-      heroImageClassName="object-cover object-[50%_12%] md:object-[50%_8%]"
+      slug="energize-fest"
+      heroImage="/images/energize-foy.jpg"
+      heroImagePosition="50% 20%"
+      heroImageAlt="Dr. Foy dancing in a patterned outfit"
       title="Energize Fest"
       subtitle="Lagos's biggest faith-centered December event. Built for families. Built to scale."
+      cta={{ href: "/contact", label: "Partner with Energize Fest" }}
       body={
-        <div className="space-y-5">
+        <div className="space-y-6">
           <p>
             Energize Fest is the live event arm of the Energize Central ecosystem. It runs in
             December in Lagos as a direct, faith-rooted alternative to the typical December

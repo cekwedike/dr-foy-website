@@ -1,33 +1,31 @@
 # Shared Email Layout Notes
 
-These blocks are duplicated in every file under `emails/templates/`. Brevo requires each template to be fully self-contained HTML — do not paste partials separately.
+These blocks are duplicated in every file under `emails/templates/`. Brevo requires each template to be fully self-contained HTML, do not paste partials separately.
 
-**For non-coders:** use [`../drag-and-drop/README.md`](../drag-and-drop/README.md) instead. The drag-and-drop shell uses `header-block.html` and footer snippets with an editable middle section — no code edits per send.
+**For non-coders:** use [`../drag-and-drop/README.md`](../drag-and-drop/README.md) instead. The drag-and-drop shell uses `header-block.html` and footer snippets with an editable middle section, no code edits per send.
 
 ## Structure
 
-1. **Preheader** — hidden preview text (50–100 chars)
-2. **Header** — wordmark + tagline + teal rule
-3. **Eyebrow** — template category label (uppercase teal)
-4. **Hero** — headline + intro paragraph
-5. **Body blocks** — template-specific content
-6. **CTA** — primary button (teal background)
-7. **Footer** — social links, location, motto, copyright
-8. **Compliance** — marketing: `{{ unsubscribe }}` + `{{ mirror }}`; transactional: reason line
+1. **Preheader:** hidden preview text (50 to 100 characters)
+2. **Header:** his cursive wordmark, left-aligned, over a white hairline rule
+3. **Hero:** headline in condensed capitals, then the intro paragraph
+4. **Body blocks:** template-specific content
+5. **CTA:** primary button (white background, black text, square corners)
+6. **Footer:** social links, motto, copyright
+7. **Compliance:** marketing: `{{ unsubscribe }}` + `{{ mirror }}`; transactional: reason line
 
 ## Header block
 
-- Wordmark: coral `#D9654A`, Ephesis with Georgia italic fallback
-- Tagline: teal at 80% opacity, Space Grotesk, 10px, uppercase, wide tracking
-- 1px rule: `rgba(45, 191, 177, 0.22)`
+- Wordmark: white `#FFFFFF`, Ephesis with a Georgia fallback. Never restyle or replace it.
+- 1px rule: `rgba(255,255,255,0.22)`
+- No tagline and no category label above the headline.
 
 ## CTA button
 
 ```html
-<a href="URL" style="display:inline-block;background-color:#2DBFB1;color:#0E1318;
-  font-family:'Space Grotesk',Arial,sans-serif;font-size:12px;font-weight:500;
-  letter-spacing:0.14em;text-transform:uppercase;text-decoration:none;
-  padding:14px 28px;border-radius:4px;">
+<a href="URL" style="display:inline-block;background-color:#FFFFFF;color:#000000;
+  font-family:\'Archivo\',Helvetica,Arial,sans-serif;font-size:15px;font-weight:600;
+  text-decoration:none;padding:17px 30px;border-radius:0;">
   Button label
 </a>
 ```
@@ -36,11 +34,11 @@ These blocks are duplicated in every file under `emails/templates/`. Brevo requi
 
 Used for inquiry summaries, event details, key facts:
 
-- Background `#1B232C`
-- Border `1px solid rgba(45, 191, 177, 0.22)`
+- Background `#000000`
+- Border `1px solid rgba(255,255,255,0.22)`
 - Padding `20px 24px`
-- Label: Space Grotesk 10px uppercase teal
-- Value: DM Sans 15px ink
+- Label: Archivo 14px, bold, sentence case, white at 60%
+- Value: Archivo 15px white
 
 ## Marketing vs transactional
 

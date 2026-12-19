@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 
 export const SITE_NAME = "Dr. Tochukwu Macfoy";
-export const SITE_TAGLINE = "Physician · Creative Strategist · Culture Builder";
+export const SITE_TAGLINE = "Physician, creative strategist and culture builder";
 
 export type OgImageContent = {
-  eyebrow: string;
   title: string;
   subtitle?: string;
 };
@@ -23,9 +22,8 @@ export const PAGE_META = {
     title: `${SITE_NAME} | ${SITE_TAGLINE}`,
     description:
       "Official portfolio of Dr. Tochukwu Macfoy, physician and creative strategist leading Energize Central across media, music, and live culture.",
-    ogAlt: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    ogAlt: `${SITE_NAME}: ${SITE_TAGLINE}`,
     og: {
-      eyebrow: SITE_TAGLINE,
       title: SITE_NAME,
       subtitle: "Building infrastructure for African faith-rooted creativity."
     }
@@ -34,10 +32,9 @@ export const PAGE_META = {
     path: "/about",
     title: `About | ${SITE_NAME}`,
     description:
-      "From medicine to media to Energize Central — the story of Dr. Tochukwu Macfoy, physician, strategist, and culture builder.",
+      "From medicine to media to Energize Central: the story of Dr. Tochukwu Macfoy, physician, strategist, and culture builder.",
     ogAlt: `About ${SITE_NAME}`,
     og: {
-      eyebrow: "About",
       title: SITE_NAME,
       subtitle: "Still a doctor. Now building culture infrastructure."
     }
@@ -49,9 +46,8 @@ export const PAGE_META = {
       "Book Dr. Tochukwu Macfoy for speaking, advisory, media, and partnership inquiries.",
     ogAlt: `Contact ${SITE_NAME}`,
     og: {
-      eyebrow: "Bookings & Inquiries",
       title: "Let's build something that lasts.",
-      subtitle: "Speaking · Advisory · Media · Partnerships"
+      subtitle: "Speaking, advisory, media and partnerships."
     }
   },
   press: {
@@ -59,21 +55,19 @@ export const PAGE_META = {
     title: `Press Room | ${SITE_NAME}`,
     description:
       "Press coverage and verified sources on Dr. Tochukwu Macfoy, Energize Central, and the African creative economy.",
-    ogAlt: `Press Room — ${SITE_NAME}`,
+    ogAlt: `Press room, ${SITE_NAME}`,
     og: {
-      eyebrow: "Press Room",
       title: "Featured in Nigeria's leading culture press.",
-      subtitle: "BusinessDay · The Guardian · The Sun · TurnTable Charts"
+      subtitle: "BusinessDay, The Guardian, The Sun and TurnTable Charts."
     }
   },
   "work/energize-music": {
     path: "/work/energize-music",
     title: `Energize Music | ${SITE_NAME}`,
     description:
-      "Energize Music — faith-rooted music with global distribution intent, including the 2024 Orchard × Sony Music alliance.",
-    ogAlt: "Energize Music — Energize Central",
+      "Energize Music: faith-rooted music with global distribution intent, including the 2024 Orchard × Sony Music alliance.",
+    ogAlt: "Energize Music, part of Energize Central",
     og: {
-      eyebrow: "Energize Central",
       title: "Energize Music",
       subtitle: "Faith-rooted music with global distribution intent."
     }
@@ -82,10 +76,9 @@ export const PAGE_META = {
     path: "/work/energize-fest",
     title: `Energize Fest | ${SITE_NAME}`,
     description:
-      "Energize Fest — where faith, family, and culture gather at scale in Lagos.",
-    ogAlt: "Energize Fest — Energize Central",
+      "Energize Fest: where faith, family, and culture gather at scale in Lagos.",
+    ogAlt: "Energize Fest, part of Energize Central",
     og: {
-      eyebrow: "Energize Central",
       title: "Energize Fest",
       subtitle: "Where faith, family, and culture gather at scale."
     }
@@ -94,22 +87,20 @@ export const PAGE_META = {
     path: "/work/next",
     title: `NEXT | ${SITE_NAME}`,
     description:
-      "NEXT — New Era Xceptional Talent. Africa's pan-African Afrogospel talent competition and creative incubator.",
-    ogAlt: "NEXT — New Era Xceptional Talent",
+      "NEXT (New Era Xceptional Talent): Africa's pan-African Afrogospel talent competition and creative incubator.",
+    ogAlt: "NEXT: New Era Xceptional Talent",
     og: {
-      eyebrow: "Energize Music Presents",
       title: "NEXT",
-      subtitle: "New Era Xceptional Talent — Africa's Afrogospel platform."
+      subtitle: "New Era Xceptional Talent: Africa's Afrogospel platform."
     }
   },
   "work/same-energy": {
     path: "/work/same-energy",
     title: `Same Energy Global | ${SITE_NAME}`,
     description:
-      "Same Energy Global — a movement for visionary creatives building in Christian entertainment.",
-    ogAlt: "Same Energy Global — Energize Central",
+      "Same Energy Global: a movement for visionary creatives building in Christian entertainment.",
+    ogAlt: "Same Energy Global, part of Energize Central",
     og: {
-      eyebrow: "Energize Central",
       title: "Same Energy Global",
       subtitle: "A movement for visionary faith-rooted creatives."
     }
@@ -119,9 +110,8 @@ export const PAGE_META = {
     title: `Speaking & Advisory | ${SITE_NAME}`,
     description:
       "Book Dr. Tochukwu Macfoy for keynotes, advisory, and culture strategy engagements.",
-    ogAlt: `Speaking & Advisory — ${SITE_NAME}`,
+    ogAlt: `Speaking and advisory, ${SITE_NAME}`,
     og: {
-      eyebrow: "Engagements",
       title: "Speaking & Advisory",
       subtitle: "Culture, communication, and scalable creative systems."
     }

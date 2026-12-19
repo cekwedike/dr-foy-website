@@ -1,41 +1,41 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, DM_Sans, Ephesis, Space_Grotesk } from "next/font/google";
+import { Archivo, Ephesis, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
-import InitialPreloader from "@/components/InitialPreloader";
 import Navbar from "@/components/Navbar";
-import ClientProviders from "@/components/providers/ClientProviders";
+import Opening from "@/components/Opening";
+import Cursor from "@/components/motion/Cursor";
+import SmoothScroll from "@/components/motion/SmoothScroll";
 import { siteBuildCreditMeta } from "@/app/data/siteCredits";
 import { createPageMetadata, getSiteUrl, SITE_NAME } from "@/app/lib/site-metadata";
 
-const cormorant = Cormorant_Garamond({
+const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["400", "600"],
-  variable: "--font-cormorant"
+  axes: ["wdth"],
+  variable: "--font-archivo",
+  display: "swap"
 });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-space"
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-dm"
-});
-
-const wordmarkScript = Ephesis({
+// His signature wordmark's typeface.
+const wordmark = Ephesis({
   subsets: ["latin"],
   weight: "400",
-  variable: "--font-wordmark"
+  variable: "--font-wordmark",
+  display: "swap"
+});
+
+const instrument = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: "normal",
+  variable: "--font-instrument",
+  display: "swap"
 });
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0e1318"
+  themeColor: "#000000"
 };
 
 export const metadata: Metadata = {
@@ -54,23 +54,20 @@ export const metadata: Metadata = {
   other: siteBuildCreditMeta
 };
 
-export default function RootLayout({
-  children
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${cormorant.variable} ${spaceGrotesk.variable} ${dmSans.variable} ${wordmarkScript.variable}`}
-    >
-      <body className="overflow-x-clip bg-background font-body text-ink antialiased">
-        <ClientProviders>
-          <InitialPreloader />
-          <Navbar />
-          <div className="site-shell relative z-[1]">{children}</div>
-          <Footer />
-        </ClientProviders>
+    <html lang="en" className={`${archivo.variable} ${instrument.variable} ${wordmark.variable}`}>
+      <body className="bg-black font-sans text-white">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <SmoothScroll />
+        <Opening />
+        <Navbar />
+        <div id="main">{children}</div>
+        <Footer />
+        <div className="grain" aria-hidden />
+        <Cursor />
       </body>
     </html>
   );

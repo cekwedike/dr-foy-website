@@ -3,11 +3,15 @@ import WorkPageLayout from "@/components/WorkPageLayout";
 export default function SameEnergyPage() {
   return (
     <WorkPageLayout
+      slug="same-energy"
       heroImage="/images/dr-foy.jpg"
+      heroImagePosition="50% 22%"
+      heroImageAlt="Dr. Foy laughing, leaning on a table"
       title="Same Energy Global"
       subtitle="An agency built to help individuals and organisations scale."
+      cta={{ href: "/contact", label: "Work with Same Energy" }}
       body={
-        <div className="space-y-5">
+        <div className="space-y-6">
           <p>
             Same Energy Global works with creatives, brands, and organisations who have the vision
             but need the strategy and systems to grow. The work spans artist management, content
