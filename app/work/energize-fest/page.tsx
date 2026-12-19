@@ -9,7 +9,7 @@ export default function EnergizeFestPage() {
       heroImageAlt="Dr. Foy dancing in a patterned outfit"
       title="Energize Fest"
       subtitle="Lagos's biggest faith-centered December event. Built for families. Built to scale."
-      cta={{ href: "/contact", label: "Partner with Energize Fest" }}
+      cta={{ href: "/book?type=partnership", label: "Partner with Energize Fest" }}
       body={
         <div className="space-y-6">
           <p>

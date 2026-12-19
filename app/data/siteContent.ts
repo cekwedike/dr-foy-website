@@ -4,7 +4,7 @@ export const homeContent = {
     "Medicine trained him. Culture called him.",
   cta: {
     label: "Book Dr. Foy",
-    href: "/contact"
+    href: "/book"
   }
 } as const;
 
@@ -117,7 +117,7 @@ export const homeMovementClosing = {
     "The Afrogospel movement is still early. The infrastructure is just beginning, built for faith-rooted creatives who want more than a moment.",
   ctas: [
     { label: "See Energize Fest", href: "/work/energize-fest" },
-    { label: "Book Dr. Foy", href: "/contact" }
+    { label: "Book Dr. Foy", href: "/book" }
   ],
   pillars: [
     { label: "Live gatherings", href: "/work/energize-fest" },

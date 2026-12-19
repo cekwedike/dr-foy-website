@@ -36,7 +36,7 @@ export default function NextPage() {
           <Image src={NEXT_LOGO} alt="" fill priority sizes="30rem" className="object-contain object-left" />
         </div>
       }
-      cta={{ href: "/contact", label: "Partner with NEXT" }}
+      cta={{ href: "/book?type=partnership", label: "Partner with NEXT" }}
       body={
         <div className="space-y-6">
           <p>

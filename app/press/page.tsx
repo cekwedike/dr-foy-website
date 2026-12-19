@@ -24,7 +24,7 @@ export default function PressPage() {
       <section className="gutter flex flex-col gap-8 bg-black py-20 md:flex-row md:items-end md:justify-between md:py-28">
         <SplitWords as="h2" text="Writing about Dr. Foy?" className="title text-[clamp(3rem,7vw,6.5rem)]" />
         <Reveal>
-          <Link href="/contact?inquiry=media" className="btn btn-light">
+          <Link href="/book?type=media" className="btn btn-light">
             Request an interview
           </Link>
         </Reveal>

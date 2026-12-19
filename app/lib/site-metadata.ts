@@ -39,6 +39,17 @@ export const PAGE_META = {
       subtitle: "Still a doctor. Now building culture infrastructure."
     }
   },
+  book: {
+    path: "/book",
+    title: `Book Dr. Foy | ${SITE_NAME}`,
+    description:
+      "Request a speaking enquiry, advisory call, media interview or partnership call with Dr. Tochukwu Macfoy.",
+    ogAlt: `Book ${SITE_NAME}`,
+    og: {
+      title: "Book Dr. Foy",
+      subtitle: "Speaking, advisory, media and partnership calls."
+    }
+  },
   contact: {
     path: "/contact",
     title: `Contact | ${SITE_NAME}`,

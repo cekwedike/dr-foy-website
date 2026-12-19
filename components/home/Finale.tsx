@@ -59,7 +59,7 @@ export default function Finale() {
           viewport={{ once: true, amount: 0.6 }}
           transition={{ duration: 0.9, ease: SETTLE, delay: 0.35 }}
         >
-          <Link href="/contact" className="btn btn-light">
+          <Link href="/book" className="btn btn-light">
             Book Dr. Foy
           </Link>
         </motion.div>

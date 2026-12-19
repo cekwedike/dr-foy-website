@@ -31,7 +31,7 @@ export default function WorkPageLayout({
   heroImageAlt,
   heroTitle,
   body,
-  cta = { href: "/contact", label: "Book Dr. Foy" }
+  cta = { href: "/book", label: "Book Dr. Foy" }
 }: WorkPageLayoutProps) {
   return (
     <main>

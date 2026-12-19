@@ -9,7 +9,7 @@ export default function SameEnergyPage() {
       heroImageAlt="Dr. Foy laughing, leaning on a table"
       title="Same Energy Global"
       subtitle="An agency built to help individuals and organisations scale."
-      cta={{ href: "/contact", label: "Work with Same Energy" }}
+      cta={{ href: "/book?type=partnership", label: "Work with Same Energy" }}
       body={
         <div className="space-y-6">
           <p>

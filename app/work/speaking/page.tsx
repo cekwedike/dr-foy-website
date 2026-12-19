@@ -9,7 +9,7 @@ export default function SpeakingPage() {
       heroImageAlt="Dr. Foy smiling, arms folded, against white smoke"
       title="Speaking & Advisory"
       subtitle="Strategy conversations at the edge of culture, media, and systems."
-      cta={{ href: "/contact?inquiry=speaking", label: "Book Dr. Foy for your event" }}
+      cta={{ href: "/book?type=speaking", label: "Book Dr. Foy for your event" }}
       body={
         <div className="space-y-6">
           <p>

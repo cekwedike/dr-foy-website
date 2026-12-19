@@ -53,12 +53,12 @@ export default function Cursor() {
   return (
     <motion.div
       aria-hidden
-      className="pointer-events-none fixed left-0 top-0 z-[300]"
+      className={`pointer-events-none fixed left-0 top-0 z-[300] ${label ? "" : "mix-blend-difference"}`}
       style={{ x: sx, y: sy, opacity: visible ? 1 : 0 }}
     >
       <motion.div
         className={`flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full ${
-          label ? "bg-white text-black" : "border border-white mix-blend-difference"
+          label ? "bg-white text-black" : "border border-white"
         } ${hovering && !label ? "bg-white" : ""}`}
         animate={{ width: size, height: size }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}

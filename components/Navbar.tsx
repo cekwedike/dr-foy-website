@@ -17,7 +17,7 @@ const pages = [
   { href: "/", label: "Home", image: "/images/hero-section.jpg", position: "50% 8%" },
   { href: "/about", label: "About", image: "/images/foy-the-great.png", position: "60% 25%" },
   { href: "/press", label: "Press", image: "/images/foy-3.jpg", position: "50% 25%" },
-  { href: "/contact", label: "Book Dr. Foy", image: "/images/dr-foy.jpg", position: "50% 22%" }
+  { href: "/book", label: "Book Dr. Foy", image: "/images/dr-foy.jpg", position: "50% 22%" }
 ] as const;
 
 type Frame = { image: string; position: string };
@@ -90,7 +90,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-3 sm:gap-5">
           <Link
-            href="/contact"
+            href="/book"
             className={`btn btn-ghost hidden min-h-[2.75rem] px-6 text-[0.875rem] transition-opacity duration-200 sm:inline-flex ${
               open ? "pointer-events-none opacity-0" : ""
             }`}
@@ -204,7 +204,7 @@ export default function Navbar() {
                       );
                     })}
                   </ul>
-                  <Link href="/contact" className="btn btn-light sm:hidden">
+                  <Link href="/book" className="btn btn-light sm:hidden">
                     Book Dr. Foy
                   </Link>
                 </motion.div>

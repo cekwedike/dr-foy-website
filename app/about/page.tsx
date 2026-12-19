@@ -59,7 +59,7 @@ export default function AboutPage() {
         <div className="gutter md:col-span-6 md:pr-0">
           <ScrollWords text={conviction} className="font-serif text-[clamp(2.25rem,4.4vw,4.5rem)] leading-[1.05]" />
           <Reveal delay={0.1}>
-            <Link href="/contact" className="btn btn-dark mt-10">
+            <Link href="/book" className="btn btn-dark mt-10">
               Book Dr. Foy
             </Link>
           </Reveal>

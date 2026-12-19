@@ -1,7 +1,8 @@
 // Checks public responses for stack/host leaks.
 // Usage: start the site (npm run build && npm start), then: npm run test:leaks [baseUrl]
 const base = process.argv[2] ?? "http://localhost:3000";
-const paths = ["/", "/about", "/press", "/contact", "/work/next", "/robots.txt", "/does-not-exist"];
+const paths = ["/", "/about", "/press", "/contact",
+  "/book", "/work/next", "/robots.txt", "/does-not-exist"];
 
 const bannedHeaders = [/^x-powered-by$/i, /^x-.*-version$/i, /^x-render-/i, /^x-vercel-/i];
 const bannedServer = /(next|node|express|nginx|apache|vercel|render|netlify|\d+\.\d+)/i;

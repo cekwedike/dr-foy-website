@@ -9,7 +9,8 @@ const pages = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/press", label: "Press" },
-  { href: "/contact", label: "Book Dr. Foy" }
+  { href: "/book", label: "Book Dr. Foy" },
+  { href: "/contact", label: "Contact" }
 ] as const;
 
 /** The closing credits, kept short: his signature, the site, and where to follow him. */
