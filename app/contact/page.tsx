@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { FiInstagram, FiLinkedin, FiYoutube } from "react-icons/fi";
 import { socialLinks } from "@/app/data/siteContent";
 import { MaskImage, SplitWords } from "@/components/motion";
@@ -54,6 +54,8 @@ export default function ContactPage() {
   const [inquiry, setInquiry] = useState<InquiryId>("speaking");
   const [values, setValues] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<SubmitStatus>("idle");
+  // A field people never see; bots that fill it are dropped on the server.
+  const honeypot = useRef<HTMLInputElement>(null);
   const [sent, setSent] = useState<{ name: string; inquiryLabel: string } | null>(null);
 
   // Links such as /contact?inquiry=media preselect the inquiry type.
@@ -79,7 +81,8 @@ export default function ContactPage() {
             name: values.name.trim(),
             email: values.email.trim(),
             message: values.message.trim(),
-            inquiryType: inquiryLabel
+            inquiryType: inquiryLabel,
+            website: honeypot.current?.value ?? ""
           })
         });
         const data = await response.json().catch(() => null);
@@ -186,7 +189,7 @@ export default function ContactPage() {
                 reply within two to three days.
               </p>
 
-              <form className="mt-12 max-w-[42rem]" onSubmit={handleSubmit} noValidate={false}>
+              <form className="relative mt-12 max-w-[42rem]" onSubmit={handleSubmit} noValidate={false}>
                 <fieldset>
                   <legend className="text-lg font-semibold">What is this about?</legend>
                   <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -215,6 +218,7 @@ export default function ContactPage() {
                     <input
                       required
                       name="name"
+                      maxLength={100}
                       autoComplete="name"
                       value={values.name}
                       onChange={(e) => setValues((v) => ({ ...v, name: e.target.value }))}
@@ -227,6 +231,7 @@ export default function ContactPage() {
                       required
                       type="email"
                       name="email"
+                      maxLength={254}
                       autoComplete="email"
                       value={values.email}
                       onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
@@ -235,11 +240,19 @@ export default function ContactPage() {
                   </label>
                 </div>
 
+                <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
+                  <label>
+                    Website
+                    <input ref={honeypot} type="text" name="website" tabIndex={-1} autoComplete="off" />
+                  </label>
+                </div>
+
                 <label className="mt-8 block">
                   <span className="text-[0.9375rem] font-medium">Message</span>
                   <textarea
                     required
                     name="message"
+                    maxLength={5000}
                     rows={4}
                     value={values.message}
                     onChange={(e) => setValues((v) => ({ ...v, message: e.target.value }))}
