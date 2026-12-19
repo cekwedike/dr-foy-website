@@ -1,0 +1,398 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { homeContent } from "@/app/data/siteContent";
+import { useSiteReady } from "@/components/home/Hero";
+
+type Variant = 1 | 2 | 3 | 4;
+type Rect = { l: number; t: number; w: number; h: number };
+type Media = { id: string; src: string; alt: string; pos?: string };
+
+const CUT = [0.76, 0, 0.24, 1] as const;
+const SETTLE = [0.22, 1, 0.36, 1] as const;
+
+/** The deck, in landing order: the last card lands on top. */
+const DECK: Media[] = [
+  { id: "great", src: "/images/foy-the-great.png", alt: "", pos: "50% 20%" },
+  { id: "portrait", src: "/images/foy.jpg", alt: "", pos: "50% 20%" },
+  { id: "smoke", src: "/images/foy-3.jpg", alt: "", pos: "50% 25%" },
+  { id: "studio", src: "/images/dr-foy.jpg", alt: "", pos: "50% 20%" },
+  { id: "dance", src: "/images/energize-foy.jpg", alt: "", pos: "50% 20%" },
+  { id: "suit", src: "/images/foy-1.jpg", alt: "", pos: "50% 20%" },
+  { id: "energetic", src: "/images/foy-the-energetic.jpg", alt: "", pos: "50% 20%" },
+  {
+    id: "hero",
+   
+    src: "/images/hero-section.jpg",
+    alt: "Dr. Foy in profile against a deep red light",
+    pos: "50% 8%"
+  }
+];
+
+const JITTER = [-8, 6, -4, 9, -6, 4, -2, 0];
+const FAN = [-11, 9, -7, 6, -4, 3, -1.5, 0];
+const LAND_GAP = 0.17;
+const FLY = 0.85;
+const DEAL_AT = DECK.length * LAND_GAP + FLY + 0.45;
+
+const NAME_LINES = [
+  { text: "Dr. Tochukwu", ratio: 5.42 },
+  { text: "Macfoy", ratio: 3.05 }
+] as const;
+
+function useIsWide() {
+  const [wide, setWide] = useState(true);
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 768px)");
+    const update = () => setWide(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return wide;
+}
+
+/** Where the pile sits while the cards land. */
+function pileRect(wide: boolean): Rect {
+  return wide ? { l: 52, t: 20, w: 24, h: 60 } : { l: 21, t: 14, w: 58, h: 44 };
+}
+
+/** Where each card ends up, per variant. `null` means the card leaves the frame. */
+function finalRect(variant: Variant, id: string, wide: boolean): Rect | null {
+  if (variant === 1) {
+    if (id !== "hero") return null;
+    return wide ? { l: 40, t: 10, w: 57, h: 80 } : { l: 4, t: 10, w: 92, h: 52 };
+  }
+  if (variant === 2) {
+    const desk: Record<string, Rect> = {
+      hero: { l: 36, t: 10, w: 23.5, h: 80 },
+      energetic: { l: 60.3, t: 10, w: 18, h: 39.35 },
+      dance: { l: 79.1, t: 10, w: 17.9, h: 39.35 },
+      smoke: { l: 60.3, t: 50.65, w: 18, h: 39.35 },
+      portrait: { l: 79.1, t: 50.65, w: 17.9, h: 39.35 }
+    };
+    const phone: Record<string, Rect> = {
+      hero: { l: 4, t: 9, w: 45, h: 34.4 },
+      energetic: { l: 51, t: 9, w: 45, h: 16.6 },
+      dance: { l: 51, t: 26.8, w: 45, h: 16.6 },
+      smoke: { l: 4, t: 44.6, w: 45, h: 16.6 },
+      portrait: { l: 51, t: 44.6, w: 45, h: 16.6 }
+    };
+    return (wide ? desk : phone)[id] ?? null;
+  }
+  if (variant === 3) {
+    return wide ? { l: 60, t: 14, w: 28, h: 72 } : { l: 20, t: 10, w: 60, h: 46 };
+  }
+  // Variant 4: the whole deck lays out edge to edge behind the name.
+  const i = DECK.findIndex((m) => m.id === id);
+  if (wide) return { l: i * 12.5, t: 0, w: 12.5, h: 100 };
+  const col = i % 4;
+  const row = Math.floor(i / 4);
+  return { l: col * 25, t: row * 50, w: 25, h: 50 };
+}
+
+function MediaFill({ media }: { media: Media }) {
+  return (
+    <Image
+      src={media.src}
+      alt={media.alt}
+      fill
+      sizes="(min-width: 768px) 40vw, 90vw"
+      quality={80}
+      className="graded object-cover"
+      style={{ objectPosition: media.pos }}
+      priority={media.id === "hero"}
+      loading={media.id === "hero" ? undefined : "eager"}
+    />
+  );
+}
+
+/** The portrait, cut into vertical strips that open with black gaps between them. */
+function Sliced({ media, open, wide }: { media: Media; open: boolean; wide: boolean }) {
+  const count = wide ? 5 : 4;
+  const drift = [0, 3, -2.5, 4, 1];
+  return (
+    <motion.div
+      className="absolute inset-0 flex"
+      initial={false}
+      animate={{ columnGap: open ? (wide ? "14px" : "8px") : "0px" }}
+      transition={{ duration: 1.1, ease: CUT }}
+    >
+      {Array.from({ length: count }, (_, i) => (
+        <motion.div
+          key={i}
+          className="relative h-full flex-1 overflow-hidden"
+          initial={false}
+          animate={{ y: open ? `${drift[i]}%` : "0%" }}
+          transition={{ duration: 1.1, ease: CUT, delay: open ? i * 0.05 : 0 }}
+        >
+          <div className="absolute inset-y-0" style={{ left: `${-i * 100}%`, width: `${count * 100}%` }}>
+            <MediaFill media={media} />
+          </div>
+        </motion.div>
+      ))}
+    </motion.div>
+  );
+}
+
+function Name({ show, reduce, className, delay = 0 }: { show: boolean; reduce: boolean; className?: string; delay?: number }) {
+  return (
+    <p aria-hidden className={`title text-white [container-type:inline-size] ${className ?? ""}`}>
+      {NAME_LINES.map((line, row) => (
+        <span
+          key={line.text}
+          className="block whitespace-nowrap"
+          style={{ fontSize: `calc(100cqw / ${line.ratio * 1.01})` }}
+        >
+          {line.text.split("").map((letter, i) => (
+            <span key={i} className="inline-block overflow-hidden align-bottom">
+              <motion.span
+                className="inline-block"
+                initial={reduce ? false : { y: "105%" }}
+                animate={show ? { y: "0%" } : undefined}
+                transition={{ duration: 1.05, ease: CUT, delay: delay + row * 0.15 + i * 0.03 }}
+              >
+                {letter === " " ? "\u00a0" : letter}
+              </motion.span>
+            </span>
+          ))}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+function Tagline({ show, reduce, delay }: { show: boolean; reduce: boolean; delay: number }) {
+  return (
+    <motion.div
+      className="mt-5 flex items-center justify-between gap-5"
+      initial={reduce ? false : { opacity: 0, y: 14 }}
+      animate={show ? { opacity: 1, y: 0 } : undefined}
+      transition={{ duration: 0.9, ease: SETTLE, delay }}
+    >
+      <p className="text-[1.0625rem] leading-snug text-white/85 md:text-xl">{homeContent.subtitle}</p>
+      <Link href={homeContent.cta.href} className="btn btn-light whitespace-nowrap sm:hidden">
+        {homeContent.cta.label}
+      </Link>
+    </motion.div>
+  );
+}
+
+function Stage({ variant }: { variant: Variant }) {
+  const reduce = Boolean(useReducedMotion());
+  const ready = useSiteReady() || reduce;
+  const wide = useIsWide();
+  const [phase, setPhase] = useState<"wait" | "stack" | "deal">(reduce ? "deal" : "wait");
+  const [order, setOrder] = useState(DECK.map((m) => m.id));
+  const [tossing, setTossing] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!ready || reduce) return;
+    setPhase("stack");
+    const timer = window.setTimeout(() => setPhase("deal"), DEAL_AT * 1000);
+    return () => window.clearTimeout(timer);
+  }, [ready, reduce]);
+
+  const dealt = phase === "deal";
+  const pile = pileRect(wide);
+  const nameDelay = reduce ? 0 : variant === 4 ? 1.1 : 0.45;
+
+  // Half photo, half type: tapping the pile sends the top card to the back.
+  const shuffle = () => {
+    if (variant !== 3 || !dealt || tossing) return;
+    setTossing(order[order.length - 1]);
+  };
+
+  return (
+    <section
+      aria-labelledby="hero-name"
+      className="relative isolate h-[100svh] min-h-[600px] overflow-hidden bg-black"
+    >
+      <h1 id="hero-name" className="sr-only">
+        {homeContent.title}
+      </h1>
+
+      <div
+        className={`absolute inset-0 ${variant === 3 && dealt ? "cursor-pointer" : ""}`}
+        onClick={shuffle}
+        role={variant === 3 ? "button" : undefined}
+        aria-label={variant === 3 ? "Show the next picture" : undefined}
+      >
+        {DECK.map((media, i) => {
+          const side = i % 2 === 0 ? -1 : 1;
+          const target = dealt ? finalRect(variant, media.id, wide) : pile;
+          const leaving = dealt && !target;
+          const rect = target ?? pile;
+          const depth = order.indexOf(media.id);
+          const rotate = !dealt
+            ? JITTER[i]
+            : variant === 3
+              ? FAN[depth]
+              : 0;
+          const isTossed = tossing === media.id;
+
+          return (
+            <motion.div
+              key={media.id}
+              className="absolute overflow-hidden bg-black shadow-[0_30px_60px_rgba(0,0,0,0.55)]"
+              style={{ zIndex: depth + 1, filter: variant === 4 ? "brightness(1.35) contrast(1.05)" : undefined }}
+              initial={
+                reduce
+                  ? false
+                  : {
+                      left: `${pile.l}%`,
+                      top: `${pile.t}%`,
+                      width: `${pile.w}%`,
+                      height: `${pile.h}%`,
+                      x: `${side * 120}vw`,
+                      y: `${((i % 3) - 1) * 45}vh`,
+                      rotate: side * (28 + i * 5),
+                      opacity: 1
+                    }
+              }
+              animate={
+                phase === "wait"
+                  ? undefined
+                  : {
+                      left: `${rect.l}%`,
+                      top: `${rect.t}%`,
+                      width: `${rect.w}%`,
+                      height: `${rect.h}%`,
+                      x: isTossed ? (wide ? "-115%" : "-80%") : "0vw",
+                      y: leaving ? "40vh" : "0vh",
+                      rotate: isTossed ? -18 : rotate,
+                      opacity: leaving ? 0 : 1
+                    }
+              }
+              transition={
+                isTossed
+                  ? { duration: 0.32, ease: SETTLE }
+                  : phase === "stack"
+                    ? { duration: FLY, ease: SETTLE, delay: i * LAND_GAP }
+                    : { duration: leaving ? 0.6 : 1.1, ease: CUT, delay: leaving ? 0 : 0.08 * (DECK.length - 1 - i) }
+              }
+              onAnimationComplete={() => {
+                if (!isTossed) return;
+                setOrder((current) => [media.id, ...current.filter((id) => id !== media.id)]);
+                setTossing(null);
+              }}
+            >
+              {variant === 1 && media.id === "hero" ? (
+                <Sliced media={media} open={dealt} wide={wide} />
+              ) : (
+                <MediaFill media={media} />
+              )}
+            </motion.div>
+          );
+        })}
+      </div>
+
+      {/* Variant 4: a black sheet with the name punched through it, so the deck plays inside the letters. */}
+      {variant === 4 ? (
+        <motion.div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-center bg-black px-[var(--gutter)] mix-blend-multiply"
+          initial={reduce ? false : { opacity: 0 }}
+          animate={dealt ? { opacity: 1 } : undefined}
+          transition={{ duration: 1.3, ease: SETTLE, delay: reduce ? 0 : 0.9 }}
+        >
+          <Name show reduce className="-mt-[6svh] w-full" />
+        </motion.div>
+      ) : null}
+      {/* A hairline around the letters, so the name still reads where a picture is dark. */}
+      {variant === 4 ? (
+        <motion.div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 z-20 flex flex-col justify-center px-[var(--gutter)] text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.32)]"
+          initial={reduce ? false : { opacity: 0 }}
+          animate={dealt ? { opacity: 1 } : undefined}
+          transition={{ duration: 1.3, ease: SETTLE, delay: reduce ? 0 : 1.4 }}
+        >
+          <Name show reduce className="-mt-[6svh] w-full !text-transparent" />
+        </motion.div>
+      ) : null}
+
+      {/* Words */}
+      <div
+        className={`gutter pointer-events-none absolute inset-x-0 z-30 ${
+          variant === 4 ? "bottom-[7svh]" : "bottom-[6svh]"
+        }`}
+      >
+        <div className="pointer-events-auto">
+          {variant !== 4 ? (
+            <Name
+              show={dealt}
+              reduce={reduce}
+              delay={nameDelay}
+              className={
+                variant === 3
+                  ? "md:w-[46%]"
+                  : variant === 2
+                    ? "md:w-[31%]"
+                    : "md:w-[35%]"
+              }
+            />
+          ) : null}
+          <div className={variant === 2 ? "md:w-[31%]" : variant === 1 ? "md:w-[35%]" : variant === 3 ? "md:w-[46%]" : ""}>
+            <Tagline show={dealt} reduce={reduce} delay={nameDelay + 0.6} />
+          </div>
+        </div>
+      </div>
+
+      {variant === 3 && dealt ? (
+        <motion.p
+          className="absolute z-30 hidden text-sm text-white/60 md:block"
+          style={{ left: "60%", top: "89%" }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.4, duration: 0.6 }}
+        >
+          Tap the pictures to shuffle
+        </motion.p>
+      ) : null}
+    </section>
+  );
+}
+
+const LABELS: Record<Variant, string> = {
+  1: "Sliced",
+  2: "Grid",
+  3: "Half and half",
+  4: "Inside the name"
+};
+
+export default function HeroLab({ variant }: { variant: Variant }) {
+  const router = useRouter();
+  const [run, setRun] = useState(0);
+
+  return (
+    <>
+      <Stage key={`${variant}-${run}`} variant={variant} />
+      <nav
+        aria-label="Hero versions"
+        className="fixed left-1/2 top-[4.75rem] z-[95] flex -translate-x-1/2 gap-1 border border-white/20 bg-black/80 p-1 text-sm backdrop-blur"
+      >
+        {([1, 2, 3, 4] as Variant[]).map((v) => (
+          <button
+            key={v}
+            type="button"
+            onClick={() => {
+              router.replace(`/hero-lab?v=${v}`, { scroll: false });
+              setRun((n) => n + 1);
+            }}
+            className={`whitespace-nowrap px-3 py-2 ${v === variant ? "bg-white text-black" : "text-white/75 hover:text-white"}`}
+          >
+            {v}. {LABELS[v]}
+          </button>
+        ))}
+        <button type="button" onClick={() => setRun((n) => n + 1)} className="px-3 py-2 text-white/75 hover:text-white">
+          Replay
+        </button>
+      </nav>
+    </>
+  );
+}
