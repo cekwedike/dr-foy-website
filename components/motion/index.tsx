@@ -5,11 +5,11 @@ import {
   motion,
   useInView,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useTransform,
   type MotionValue
 } from "framer-motion";
+import { useReduceMotion } from "@/components/motion/useReduceMotion";
 import Image from "next/image";
 import { useEffect, useRef, type ElementType, type ReactNode } from "react";
 
@@ -33,7 +33,7 @@ export function Reveal({
   y?: number;
   amount?: number;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   return (
     <motion.div
       className={className}
@@ -69,7 +69,7 @@ export function SplitWords({
   onView?: boolean;
   id?: string;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const words = text.split(" ");
   const trigger = onView
     ? { whileInView: "show", viewport: { once: true, amount: 0.5 } }
@@ -124,7 +124,7 @@ function LitWord({ progress, range, children }: { progress: MotionValue<number>;
 
 export function ScrollWords({ text, className }: { text: string; className?: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.4"] });
   const words = text.split(" ");
 
@@ -167,7 +167,7 @@ export function MaskImage({
 }) {
   // The observed wrapper is never clipped: a fully clipped element never counts as "in view".
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const inView = useInView(ref, { once: true, amount: 0.15 });
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [-drift, drift]);
@@ -219,13 +219,17 @@ export function MaskImage({
 
 export function Counter({ to, suffix = "", className }: { to: number; suffix?: string; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const inView = useInView(ref, { once: true, amount: 0.6 });
-  const value = useMotionValue(reduce ? to : 0);
+  const value = useMotionValue(0);
   const text = useTransform(value, (v) => `${Math.round(v).toLocaleString("en-US")}${suffix}`);
 
   useEffect(() => {
-    if (!inView || reduce) return;
+    if (reduce) {
+      value.set(to);
+      return;
+    }
+    if (!inView) return;
     const controls = animate(value, to, { duration: 2.2, ease: EASE });
     return () => controls.stop();
   }, [inView, reduce, to, value]);
@@ -242,7 +246,7 @@ export function Counter({ to, suffix = "", className }: { to: number; suffix?: s
 /* ------------------------------------------------------------------ */
 
 export function GrowBar({ width, delay = 0, className = "" }: { width: string; delay?: number; className?: string }) {
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   return (
     <span className={`block ${className}`} style={{ width }} aria-hidden>
       <motion.span

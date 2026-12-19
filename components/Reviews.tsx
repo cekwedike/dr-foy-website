@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReduceMotion } from "@/components/motion/useReduceMotion";
 import { useState } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
 import { pressMentions } from "@/app/data/siteContent";
@@ -14,7 +15,7 @@ const SETTLE = [0.22, 1, 0.36, 1] as const;
  * outlet on the left, its headline plays on the right. Phones: a sideways reel.
  */
 export default function Reviews() {
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const [active, setActive] = useState(0);
   const current = pressMentions[active];
 

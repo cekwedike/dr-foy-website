@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReduceMotion } from "@/components/motion/useReduceMotion";
 import Image from "next/image";
 import { useId, useRef, useState, type ReactNode } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
@@ -36,7 +37,7 @@ export default function ChapterViewer({
   heading?: ReactNode;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const id = useId();
   const [active, setActive] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);

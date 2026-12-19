@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
+import { useReduceMotion } from "@/components/motion/useReduceMotion";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 
@@ -24,7 +25,7 @@ export default function Reel({
   /** dark: sits on black. light: sits on white. */
   tone?: "dark" | "light";
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const trackRef = useRef<HTMLDivElement>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);

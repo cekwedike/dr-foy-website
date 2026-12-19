@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReduceMotion } from "@/components/motion/useReduceMotion";
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -36,7 +37,7 @@ const keyOf = (y: number, m: number, d: number) => `${y}-${pad(m + 1)}-${pad(d)}
 const placeOf = (timeZone: string) => timeZone.split("/").pop()!.replace(/_/g, " ");
 
 export default function BookingScreen({ initialType }: { initialType: MeetingTypeId }) {
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const [timeZone, setTimeZone] = useState("Africa/Lagos");
   const [typeId, setTypeId] = useState<MeetingTypeId>(initialType);
   const [slots, setSlots] = useState<Partial<Record<MeetingTypeId, string[]>>>({});

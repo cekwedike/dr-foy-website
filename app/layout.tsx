@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import Opening from "@/components/Opening";
 import Cursor from "@/components/motion/Cursor";
+import MotionProvider from "@/components/motion/MotionProvider";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import { siteBuildCreditMeta } from "@/app/data/siteCredits";
 import { createPageMetadata, getSiteUrl, SITE_NAME } from "@/app/lib/site-metadata";
@@ -61,11 +62,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <SmoothScroll />
-        <Opening />
-        <Navbar />
-        <div id="main">{children}</div>
-        <Footer />
+        <MotionProvider>
+          <SmoothScroll />
+          <Opening />
+          <Navbar />
+          <div id="main">{children}</div>
+          <Footer />
+        </MotionProvider>
         <div className="grain" aria-hidden />
         <Cursor />
       </body>

@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { useReduceMotion } from "@/components/motion/useReduceMotion";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { FiInstagram, FiLinkedin, FiYoutube } from "react-icons/fi";
@@ -50,7 +51,7 @@ const fieldClass =
   "mt-2 block w-full border-0 border-b border-white/30 bg-transparent px-0 py-3 text-lg text-white placeholder:text-white/35 transition-[border-color,box-shadow] duration-200 focus:border-white focus:shadow-[0_1px_0_0_#fff] focus:outline-none focus:ring-0";
 
 export default function ContactPage() {
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const [inquiry, setInquiry] = useState<InquiryId>("speaking");
   const [values, setValues] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<SubmitStatus>("idle");

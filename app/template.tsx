@@ -1,13 +1,14 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReduceMotion } from "@/components/motion/useReduceMotion";
 import type { ReactNode } from "react";
 
 const CUT = [0.76, 0, 0.24, 1] as const;
 
 /** Each page opens like a frame: two black halves part from the middle. */
 export default function Template({ children }: { children: ReactNode }) {
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
 
   return (
     <>

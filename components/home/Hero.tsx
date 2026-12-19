@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useReduceMotion } from "@/components/motion/useReduceMotion";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -122,10 +123,7 @@ function Sliced({ photo, open, wide, instant }: { photo: Photo; open: boolean; w
  * and the name rises beside it. Nothing here adds scroll distance.
  */
 export default function Hero() {
-  // Read after mounting, so the server and the first browser render always match.
-  const prefersReduced = useReducedMotion();
-  const [reduce, setReduce] = useState(false);
-  useEffect(() => setReduce(Boolean(prefersReduced)), [prefersReduced]);
+  const reduce = useReduceMotion();
   const ready = useSiteReady() || reduce;
   const wide = useIsWide();
   const [phase, setPhase] = useState<"wait" | "stack" | "deal">("wait");

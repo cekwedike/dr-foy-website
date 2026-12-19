@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { useReduceMotion } from "@/components/motion/useReduceMotion";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -29,7 +30,7 @@ function announce(open: boolean) {
 
 export default function Navbar() {
   const pathname = usePathname();
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [frame, setFrame] = useState<Frame>(pages[0]);

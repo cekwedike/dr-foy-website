@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReduceMotion } from "@/components/motion/useReduceMotion";
 import Image from "next/image";
 import Link from "next/link";
 import { ventures } from "@/app/data/siteContent";
@@ -17,7 +18,7 @@ export default function NowShowing({
   heading?: string;
   exclude?: string;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const list = ventures.filter((venture) => venture.slug !== exclude);
 
   return (

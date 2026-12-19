@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useReduceMotion } from "@/components/motion/useReduceMotion";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
@@ -11,7 +12,7 @@ const SETTLE = [0.22, 1, 0.36, 1] as const;
 
 /** The last scene before the credits: one screen, the two lines meet from either side. */
 export default function Finale() {
-  const reduce = useReducedMotion();
+  const reduce = useReduceMotion();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const photoY = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
